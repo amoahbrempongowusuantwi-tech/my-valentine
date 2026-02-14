@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine Safe Link</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .box {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            width: 360px;
+            box-shadow: 0 0 25px rgba(255, 0, 128, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(255, 0, 128, 0.7);
+        }
+        h3 { font-size: 1.6em; margin-bottom: 10px; color: #ff77aa; }
+        p { font-size: 1em; margin: 5px 0; }
+        button {
+            padding: 12px 22px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s, background 0.3s;
+        }
+        button:hover { transform: scale(1.1); }
+        .yes { background: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        .yes:hover { background: #ff1d48; }
+        .no { background: #64748b; color: white; box-shadow: 0 5px 15px rgba(100, 116, 139, 0.4); }
+        .no:hover { background: #475569; }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            display: none;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 77, 109, 0.1);
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+            animation: fadeIn 1s ease forwards;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>🔐 Secure Access Required</h3>
+    <p>To open this safe link, answer the security question:</p>
+    <p><strong>Deborah Abuaa Asiamah, Will you be my Valentine? ❤️</strong></p>
+
+    <button class="yes" onclick="sayYes()">YES</button>
+    <button class="no" onclick="sayNo()">NO</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function sayYes() {
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML = `
+        Access Granted 💖<br><br>
+        Deborah Abuaa Asiamah, I just want you to know how much it meant to me when you accepted to be my Valentine 💖
+        This is actually my first Valentine, and having you say yes made me so genuinely happy 😊
+        Knowing I get to share this moment with someone as kind, caring, and special as you warms my heart.
+        You bring so much joy and peace into my life 🫶🏽
+        I really hope to make this Valentine’s unforgettable for both of us 🌹✨
+        Thank you for choosing me and for all the little ways you make me feel so appreciated.
+        I’m truly grateful for you, and I can’t wait to create beautiful memories together ❤️
+    `;
+}
+
+function sayNo() {
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML = `
+        Error 404 💔<br>
+        Heart not found…<br>
+        Try clicking YES again 😌
+    `;
+}
+</script>
+
+</body>
+</html>
